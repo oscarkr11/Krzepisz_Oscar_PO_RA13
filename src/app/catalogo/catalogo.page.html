@@ -1,0 +1,30 @@
+<ion-header><ion-toolbar><ion-title>Botón de confirmación</ion-title></ion-toolbar></ion-header>
+<ion-content class="ion-padding">
+  <main>
+    <p>Pulsa dos veces en tres segundos para confirmar. Para cancelar, espera o pulsa Escape.</p>
+    <div class="ejemplos">
+      @for (nombre of ejemplos; track nombre; let i = $index) {
+        <section>
+          <h2>{{ nombre }}</h2>
+          <app-boton-confirmacion [texto]="i === 1 ? 'Borrar' : 'Aceptar'"
+            [textoConfirmacion]="i === 1 ? '¿Borrar ahora?' : '¿Seguro?'"
+            [color]="i === 1 ? 'danger' : 'primary'" [disabled]="i === 2"
+            (confirmado)="registrar(nombre, 'confirmado')"
+            (cancelado)="registrar(nombre, 'cancelado')"
+            (estadoCambio)="registrar(nombre, 'estadoCambio · ' + $event)" />
+        </section>
+      }
+    </div>
+    <h2>Registro de eventos</h2>
+    <ion-list aria-live="polite">
+      @for (entrada of eventos; track entrada) {
+        <ion-item>
+          <time slot="start">{{ entrada.hora }}</time>
+          <ion-label>{{ entrada.evento }}<p>{{ entrada.origen }}</p></ion-label>
+        </ion-item>
+      } @empty {
+        <ion-item>El registro está vacío. Prueba uno de los botones.</ion-item>
+      }
+    </ion-list>
+  </main>
+</ion-content>

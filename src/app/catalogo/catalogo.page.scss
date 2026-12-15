@@ -1,0 +1,5 @@
+main { max-width: 56rem; margin: auto; }
+.ejemplos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin: 2rem 0; }
+section { border: 1px solid var(--ion-color-light-shade); border-radius: 14px; padding: 1.25rem; text-align: center; }
+h2 { font-size: 1.1rem; font-weight: 600; margin: 0 0 1rem; }
+time { font-variant-numeric: tabular-nums; color: var(--ion-color-primary); }
